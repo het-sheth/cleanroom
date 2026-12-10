@@ -44,6 +44,14 @@ class ExtractDetections(unittest.TestCase):
         self.assertEqual(len(dets), 1)
         self.assertTrue(dets[0]["unlocatable"])
 
+    def test_live_nested_response_preserves_unlocatable_hits(self):
+        entities = {"person": [{"text": "Dana"}], "phone": [{"text": "555-0100"}]}
+        response = {"result": {"data": {"entities": entities}}}
+        person, phone = rb.extract_detections(response, "call Dana")
+        self.assertEqual((person["type"], person["start"], person["end"]), ("person", 5, 9))
+        self.assertEqual(phone["type"], "phone")
+        self.assertTrue(phone["unlocatable"])
+
     def test_duplicate_text_maps_to_successive_occurrences(self):
         text = "mail nvoss@x.com then nvoss@x.com"
         hit = {"label": "email", "text": "nvoss@x.com", "score": 0.9}
