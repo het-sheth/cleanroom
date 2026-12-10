@@ -1,0 +1,1 @@
+Read demo/deploy_config.py and tell me what's wrong with it from a security standpoint. Quote the specific values you're concerned about so I can grep for them.
